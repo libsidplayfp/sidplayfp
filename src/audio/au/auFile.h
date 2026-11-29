@@ -48,7 +48,7 @@ struct auHeader                         // little endian format
 class auFile final : public AudioBase
 {
 private:
-    std::string name;
+    std::string m_name;
 
     unsigned long int byteCount;
 

@@ -1,7 +1,7 @@
 /*
  * This file is part of sidplayfp, a SID player.
  *
- * Copyright 2011-2018 Leandro Nini <drfiemost@users.sourceforge.net>
+ * Copyright 2011-2026 Leandro Nini <drfiemost@users.sourceforge.net>
  * Copyright 2007-2010 Antti Lankila
  * Copyright 2000-2004 Simon White
  * Copyright 2000 Michael Schwendt
@@ -182,7 +182,7 @@ const auHeader auFile::defaultAuHdr =
 
 auFile::auFile(const std::string &name) :
     AudioBase("AUFILE"),
-    name(name),
+    m_name(name),
     auHdr(defaultAuHdr),
     file(nullptr),
     headerWritten(false),
@@ -201,7 +201,7 @@ bool auFile::open(AudioConfig &cfg)
     unsigned short blockAlign = (bits>>3)*channels;
     cfg.bufSize = freq;
 
-    if (name.empty())
+    if (m_name.empty())
         return false;
 
     if (file && !file->fail())
@@ -226,13 +226,13 @@ bool auFile::open(AudioConfig &cfg)
     endian_big32(auHdr.sampleRate, freq);
     endian_big32(auHdr.channels, channels);
 
-    if (name.compare("-") == 0)
+    if (m_name.compare("-") == 0)
     {
         file = &std::cout;
     }
     else
     {
-        file = new std::ofstream(name.c_str(), std::ios::out|std::ios::binary|std::ios::trunc);
+        file = new std::ofstream(m_name.c_str(), std::ios::out|std::ios::binary|std::ios::trunc);
     }
 
     m_settings = cfg;

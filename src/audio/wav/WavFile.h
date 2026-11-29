@@ -80,7 +80,7 @@ struct listInfo                         // little endian format
 class WavFile final : public AudioBase
 {
 private:
-    std::string name;
+    std::string m_name;
 
     unsigned long int dataSize;
 

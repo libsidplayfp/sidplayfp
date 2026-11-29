@@ -119,7 +119,7 @@ const listInfo WavFile::defaultListInfo =
 
 WavFile::WavFile(const std::string &name) :
     AudioBase("WAVFILE"),
-    name(name),
+    m_name(name),
     riffHdr(defaultRiffHdr),
     wavHdr(defaultWavHdr),
     listHdr(defaultListInfo),
@@ -141,7 +141,7 @@ bool WavFile::open(AudioConfig &cfg)
     unsigned short blockAlign = (bits>>3)*channels;
     cfg.bufSize = freq;
 
-    if (name.empty())
+    if (m_name.empty())
         return false;
 
     if (file && !file->fail())
@@ -171,13 +171,13 @@ bool WavFile::open(AudioConfig &cfg)
     endian_little16(wavHdr.bitsPerSample, bits);
     endian_little32(wavHdr.dataChunkLen, 0);
 
-    if (name.compare("-") == 0)
+    if (m_name.compare("-") == 0)
     {
         file = &std::cout;
     }
     else
     {
-        file = new std::ofstream(name.c_str(), std::ios::out|std::ios::binary|std::ios::trunc);
+        file = new std::ofstream(m_name.c_str(), std::ios::out|std::ios::binary|std::ios::trunc);
     }
 
     m_settings = cfg;
