@@ -46,6 +46,13 @@ std::string getDataPath();
     */
 std::string getConfigPath();
 
+/**
+    * Get the system path for state files.
+    *
+    * @throws error
+    */
+std::string getStatePath();
+
 #ifdef _WIN32
 /**
     * Get the path of the executable.

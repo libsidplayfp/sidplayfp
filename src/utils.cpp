@@ -92,6 +92,8 @@ std::string utils::getDataPath() { return getPath(); }
 
 std::string utils::getConfigPath() { return getPath(); }
 
+std::string utils::getStatePath() { return getPath(); }
+
 #else
 
 std::string getPath(const char* id, const char* def)
@@ -115,5 +117,7 @@ std::string getPath(const char* id, const char* def)
 std::string utils::getDataPath() { return getPath("XDG_DATA_HOME", "/.local/share"); }
 
 std::string utils::getConfigPath() { return getPath("XDG_CONFIG_HOME", "/.config"); }
+
+std::string utils::getStatePath() { return getPath("XDG_STATE_HOME", "/.local/state"); }
 
 #endif
