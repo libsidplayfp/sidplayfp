@@ -139,7 +139,6 @@ bool WavFile::open(AudioConfig &cfg)
     unsigned short channels   = m_channels;
     unsigned long  freq       = cfg.frequency;
     unsigned short blockAlign = (bits>>3)*channels;
-    unsigned long  bufSize    = freq * blockAlign;
     cfg.bufSize = freq;
 
     if (name.empty())
@@ -153,6 +152,7 @@ bool WavFile::open(AudioConfig &cfg)
     // We need to make a buffer for the user
     try
     {
+        unsigned long  bufSize    = freq * blockAlign;
         m_sampleBuffer = new short[bufSize/2];
     }
     catch (std::bad_alloc const &ba)

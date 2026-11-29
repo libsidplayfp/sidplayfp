@@ -308,7 +308,6 @@ int main(int argc, char **argv)
 {
     const char *tmpptr, *sectionPtr, *entryPtr, *bugPtr;
     const char *versionPtr;
-    float tempval;
 
     if (argc < 2)
     {
@@ -450,7 +449,7 @@ int main(int argc, char **argv)
             // Demo mode.
 
             fmt::print("---- STIL CLASS VERSION # ----\n");
-            tempval = myStil.getVersionNo();
+            float tempval = myStil.getVersionNo();
             if (tempval == 0)
             {
                 fmt::print(stderr, "ERROR: STILView version number was not found!\n");
