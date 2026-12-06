@@ -1,4 +1,4 @@
-3.3.0 2026-08-10
+3.3.0 2026-12-06
 * Added lto build option (#143)
 * miniaudio: disable jack by default and allow disabling pulseaudio (#143) (#145)
 * Support SID version 5 tunes (#150)
