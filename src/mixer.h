@@ -20,9 +20,10 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
  */
 
-
 #ifndef MIXER_H
 #define MIXER_H
+
+#include "Limiter.h"
 
 #include <stdint.h>
 
@@ -83,6 +84,11 @@ private:
         static_cast<int_least32_t>((1.0 / SQRT_2) * SCALE_FACTOR),  // 2 chips, scale by sqrt(2)
         static_cast<int_least32_t>((1.0 / SQRT_3) * SCALE_FACTOR)   // 3 chips, scale by sqrt(3)
     };
+
+    static constexpr int_least32_t scaleFactor(int_least32_t n)
+    {
+        return static_cast<int_least32_t>((1.0 / std::sqrt(static_cast<double>(n))) * SCALE_FACTOR);
+    }
 
 private:
     using mixer_func_t = int_least32_t (Mixer::*)() const;

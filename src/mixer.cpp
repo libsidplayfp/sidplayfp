@@ -98,9 +98,9 @@ void Mixer::initialize(unsigned int chips, bool stereo, bool opl, const std::vec
         countR++;
     }
 
-    // scale by 1/(chips in channel), empty channel stays silent
-    const int_least32_t scaleL = countL ? SCALE_FACTOR / static_cast<int_least32_t>(countL) : 0;
-    const int_least32_t scaleR = countR ? SCALE_FACTOR / static_cast<int_least32_t>(countR) : 0;
+    // scale by 1/sqrt(chips in channel), empty channel stays silent
+    const int_least32_t scaleL = countL ? scaleFactor(countL) : 0;
+    const int_least32_t scaleR = countR ? scaleFactor(countR) : 0;
 
     for (unsigned int i = 0; i < chips; i++)
     {
@@ -166,8 +166,7 @@ uint_least32_t Mixer::mix(short** buffers, uint_least32_t start, uint_least32_t 
         for (unsigned int c=0; c<m_channels; c++)
         {
             const int_least32_t tmp = (this->*(m_scale))(c);
-            assert(tmp >= -32768 && tmp <= 32767);
-            dest[j++] = static_cast<short>(tmp);
+            dest[j++] = Limiter::softClip(tmp);
         }
     }
     return j;
