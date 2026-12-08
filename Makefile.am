@@ -66,6 +66,7 @@ src/args.cpp \
 src/dataParser.h \
 src/keyboard.cpp \
 src/keyboard.h \
+src/Limiter.h \
 src/main.cpp \
 src/menu.cpp \
 src/mixer.cpp \
