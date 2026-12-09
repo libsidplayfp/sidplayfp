@@ -1,3 +1,9 @@
+3.3.1 2026-12-xx
+* Adjust mixer scaling and add softclip to avoid overflows
+* Applied fmt fix from upstream
+
+
+
 3.3.0 2026-12-06
 * Added lto build option (#143)
 * miniaudio: disable jack by default and allow disabling pulseaudio (#143) (#145)
