@@ -21,8 +21,9 @@
 #ifndef LIMITER_H
 #define LIMITER_H
 
-#include <cmath>
 #include <cassert>
+#include <cmath>
+#include <climits>
 #include <cstdint>
 
 #if __cplusplus >= 201703L
@@ -64,7 +65,7 @@ namespace
      */
     inline int_least32_t softClipImpl(int_least32_t x)
     {
-        return x < 0 ? -clipper<32768>(-x) : clipper<32767>(x);
+        return x < 0 ? -clipper<-SHRT_MIN>(-x) : clipper<SHRT_MAX>(x);
     }
 } // anon namespace
 
