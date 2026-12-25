@@ -347,7 +347,9 @@ ConsolePlayer::ConsolePlayer (const char * const name) :
     m_state(playerStopped),
     m_outfile(nullptr),
     m_filename(""),
+#ifdef FEAT_ZEROXY_HACK
     m_zeroxy(false),
+#endif
     m_showhelp(false),
     songlengthDB(sldb_t::NONE),
     m_cpudebug(false),
