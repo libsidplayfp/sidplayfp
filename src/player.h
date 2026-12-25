@@ -192,6 +192,9 @@ private:
     uint8_t            m_registers[MAX_SIDS][32];
     uint16_t*          m_freqTable;
 #endif
+#ifdef FEAT_ZEROXY_HACK
+    bool               m_zeroxy;
+#endif
 
     // Display parameters
     int                m_verboseLevel;

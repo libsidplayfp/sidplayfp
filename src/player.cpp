@@ -347,6 +347,7 @@ ConsolePlayer::ConsolePlayer (const char * const name) :
     m_state(playerStopped),
     m_outfile(nullptr),
     m_filename(""),
+    m_zeroxy(false),
     m_showhelp(false),
     songlengthDB(sldb_t::NONE),
     m_cpudebug(false),
@@ -933,6 +934,10 @@ bool ConsolePlayer::open()
             m_driver.selected->reset ();
         m_state = playerStopped;
     }
+
+#ifdef FEAT_ZEROXY_HACK
+    m_engine.zeroXyHack(m_zeroxy);
+#endif
 
     // Select the required song
     m_track.selected = m_tune.selectSong(m_track.selected);

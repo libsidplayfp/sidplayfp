@@ -234,6 +234,12 @@ int ConsolePlayer::args(int argc, const char *argv[])
                 displayVersion();
                 return 0;
             }
+#ifdef FEAT_ZEROXY_HACK
+            else if (!std::strcmp(&argv[i][1], "-zeroxy"))
+            {
+                m_zeroxy = true;
+            }
+#endif
 #ifdef FEAT_SID_V5
             else if (std::strncmp (&argv[i][1], "opl", 3) == 0)
             {
@@ -925,6 +931,9 @@ void ConsolePlayer::displayArgs(const char *arg)
 #  endif
 #  ifdef FEAT_SID_V5
         " -opl         Force OPL chip (default: off)\n"
+#  endif
+#  ifdef FEAT_ZEROXY_HACK
+        " --zeroxy     Workaround for broken tunes  (default: off)\n"
 #  endif
     );
 #endif
