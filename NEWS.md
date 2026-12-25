@@ -1,6 +1,7 @@
-3.3.1 2026-12-xx
+3.4.0 2026-12-25
 * Adjust mixer scaling and add softclip to avoid overflows
 * Applied fmt fix from upstream
+* Added support for clear X/Y workaround
 
 
 
